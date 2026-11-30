@@ -48,10 +48,10 @@ def create_file() -> None:
         os.makedirs(directory_path, exist_ok=True)
     if file_name is None:
         return
-    write_content(
-        os.path.join(directory_path, file_name),
-        read_content_lines()
-    )
+    file_path = os.path.join(directory_path, file_name)
+    with open(file_path, "a", encoding="utf-8"):
+        pass
+    write_content(file_path, read_content_lines())
 
 
 create_file()
