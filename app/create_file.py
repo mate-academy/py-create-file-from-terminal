@@ -20,17 +20,16 @@ if "-d" in args:
 if "-f" in args:
     f_index = args.index("-f")
     file_name = args[f_index + 1]
-    lines = []
-    while True:
-        line = input("Enter content line: ")
-        if line == "stop":
-            break
-        lines.append(line)
     full_path = os.path.join(path, file_name)
     file_exists = os.path.exists(full_path)
     with open(full_path, "a") as file:
         if file_exists:
             file.write("\n")
         file.write(datetime.now().strftime("%Y-%m-%d %H:%M:%S") + "\n")
-        for number, line in enumerate(lines, start=1):
+        number = 1
+        while True:
+            line = input("Enter content line: ")
+            if line == "stop":
+                break
             file.write(f"{number} {line}\n")
+            number += 1
