@@ -10,14 +10,14 @@ path = ""
 
 if "-d" in args:
     d_index = args.index("-d")
-    if "-f" in args and args.index("-f") > d_index:  # ← условие тут
+    if "-f" in args and args.index("-f") > d_index:
         dirs = args[d_index + 1:args.index("-f")]
     else:
         dirs = args[d_index + 1:]
     path = os.path.join(*dirs)
     os.makedirs(path, exist_ok=True)
 
-if "-f" in args:  # ← тут снова простое условие
+if "-f" in args:
     f_index = args.index("-f")
     file_name = args[f_index + 1]
     lines = []
@@ -26,7 +26,7 @@ if "-f" in args:  # ← тут снова простое условие
         if line == "stop":
             break
         lines.append(line)
-    full_path = os.path.join(path, file_name)  # ← одна запись вместо двух
+    full_path = os.path.join(path, file_name)
     file_exists = os.path.exists(full_path)
     with open(full_path, "a") as file:
         if file_exists:
