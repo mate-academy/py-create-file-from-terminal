@@ -60,5 +60,4 @@ def main() -> None:
         write_content(file_path, read_content_lines())
 
 
-if __name__ == "__main__":
-    main()
+main()
