@@ -56,8 +56,7 @@ def main() -> None:
         os.makedirs(dir_path, exist_ok=True)
 
     if file_name:
-        file_path = os.path.join(dir_path, file_name
-                                 ) if dir_path else file_name
+        file_path = os.path.join(dir_path, file_name) if dir_path else file_name
         content_lines = get_content_lines()
         write_to_file(file_path, content_lines)
 
