@@ -8,16 +8,18 @@ def parse_arguments(args: List[str]) -> Tuple[List[str], Optional[str]]:
     directories: List[str] = []
     file_name: Optional[str] = None
 
-    if "-d" in args:
-        d_index = args.index("-d")
-        for item in args[d_index + 1:]:
+    clean_args = [arg for arg in args if not arg.endswith("create_file.py")]
+
+    if "-d" in clean_args:
+        d_index = clean_args.index("-d")
+        for item in clean_args[d_index + 1:]:
             if item.startswith("-"):
                 break
             directories.append(item)
 
-    if "-f" in args:
-        f_index = args.index("-f")
-        for item in args[f_index + 1:]:
+    if "-f" in clean_args:
+        f_index = clean_args.index("-f")
+        for item in clean_args[f_index + 1:]:
             if item.startswith("-"):
                 break
             file_name = item
@@ -49,14 +51,21 @@ def write_to_file(file_path: str, lines: List[str]) -> None:
 
 
 def main() -> None:
-    directories, file_name = parse_arguments(sys.argv[1:])
+    directories, file_name = parse_arguments(sys.argv)
     dir_path = os.path.join(*directories) if directories else ""
 
     if dir_path:
         os.makedirs(dir_path, exist_ok=True)
 
     if file_name:
-        file_path = os.path.join(dir_path, file_name) if dir_path else file_name
+        file_path = os.path.join(dir_path, file_name
+                                 ) if dir_path else file_name
+
+        # Create/touch the file BEFORE prompting for content lines
+        if not os.path.exists(file_path):
+            with open(file_path, "a"):
+                pass
+
         content_lines = get_content_lines()
         write_to_file(file_path, content_lines)
 
