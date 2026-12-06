@@ -1,1 +1,6 @@
-# write your code here
+﻿from pathlib import Path
+from runpy import run_path
+
+
+if __name__ in {"__main__", "<run_path>"}:
+    run_path(str(Path(__file__).with_name("main.py")), run_name="__main__")
