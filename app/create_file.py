@@ -35,7 +35,8 @@ def write_file(filename: str, path: str) -> None:
     with open(file_path, "a") as file:
         if needs_separator:
             file.write("\n")
-        file.write(f"{datetime.now().strftime("%Y-%m-%d %H:%M:%S")}\n")
+        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+        file.write(f"{timestamp}\n")
 
         line_number = 1
         while True:
