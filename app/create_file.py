@@ -17,7 +17,7 @@ def create_file(args: list) -> None:
         f_index = args.index("-f")
         if f_index + 1 < len(args):
             filename = args[f_index + 1]
-    
+
     path = os.getcwd()
     if dirs:
         path = os.path.join(path, *dirs)
