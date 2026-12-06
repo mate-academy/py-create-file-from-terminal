@@ -29,7 +29,8 @@ def create_file(args: list) -> None:
 
 def write_file(filename: str, path: str) -> None:
     file_path = os.path.join(path, filename)
-    needs_separator = os.path.exists(file_path) and os.path.getsize(file_path) > 0
+    path_exists = os.path.exists(file_path)
+    needs_separator = path_exists and os.path.getsize(file_path) > 0
 
     with open(file_path, "a") as file:
         if needs_separator:
