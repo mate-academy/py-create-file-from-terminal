@@ -11,7 +11,7 @@ if "-d" in data:
         f_index = data.index("-f")
         if d_index < f_index:
             directories = data[d_index + 1 : f_index]
-        else:
+        elif d_index > f_index:
             directories = data[d_index + 1 :]
     else:
         directories = data[d_index + 1 :]
