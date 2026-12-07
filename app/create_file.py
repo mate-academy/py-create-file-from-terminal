@@ -16,7 +16,7 @@ if "-d" in data:
     else:
         directories = data[d_index + 1 :]
 
-    directories_str = "/".join(directories)
+    directories_str = os.path.join(*directories)
     os.makedirs(directories_str, exist_ok=True)
 
 if "-f" in data:
