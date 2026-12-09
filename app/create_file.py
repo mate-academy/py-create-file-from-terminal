@@ -44,5 +44,4 @@ def main_application() -> None:
                 line_number += 1
 
 
-if __name__ == "__main__":
-    main_application()
+main_application()
