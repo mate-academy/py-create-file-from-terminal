@@ -22,6 +22,7 @@ def main_application() -> None:
                                               argument)
         elif argument_label == "-f":
             new_file_name = argument
+            argument_label = None
 
     if directory_path is not None:
         os.makedirs(directory_path, exist_ok=True)
@@ -30,7 +31,10 @@ def main_application() -> None:
 
     if new_file_name is not None:
         with open(new_file_name,
-                  "a") as new_file:
+                  "a+") as new_file:
+            new_file.seek(0)
+            if len(new_file.readline()) > 0:
+                new_file.write("\n")
             line_number = 1
             new_file.write(
                 datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S")
