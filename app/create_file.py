@@ -23,6 +23,9 @@ def main() -> None:
     directory = ""
     file_name = ""
 
+    if "-f" in args:
+        file_name = args[args.index("-f") + 1]
+
     if "-d" in args:
         d_index = args.index("-d")
 
@@ -40,11 +43,28 @@ def main() -> None:
             directory = os.path.join(*dirs)
             os.makedirs(directory, exist_ok=True)
 
-    if "-f" in args:
-        f_index = args.index("-f")
-        file_name = args[f_index + 1]
+    if not file_name:
+        return
 
-        if "-d" in args:
-            d_index = args.index("-d")
+    content_lines = get_content()
 
-            if f_index
+    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
+    if directory:
+        file_path = os.path.join(directory, file_name)
+    else:
+        file_path = file_name
+
+    file_exists = os.path.exists(file_path)
+
+    with open(file_path, "a", encoding="utf-8") as file:
+        if file_exists:
+            file.write("\n")
+
+        file.write(f"{timestamp}\n")
+
+        for index, line in enumerate(content_lines, start=1):
+            file.write(f"{index} {line}\n")
+
+
+main()
