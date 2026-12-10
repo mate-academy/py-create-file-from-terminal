@@ -20,8 +20,8 @@ def get_content() -> list[str]:
 def main() -> None:
     args = sys.argv[1:]
 
+    file_name = None
     directory = ""
-    file_name = ""
 
     if "-f" in args:
         file_name = args[args.index("-f") + 1]
@@ -46,16 +46,20 @@ def main() -> None:
     if not file_name:
         return
 
+    file_path = (
+        os.path.join(directory, file_name)
+        if directory
+        else file_name
+    )
+
+    file_exists = os.path.exists(file_path)
+
+    with open(file_path, "a", encoding="utf-8"):
+        pass
+
     content_lines = get_content()
 
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-
-    if directory:
-        file_path = os.path.join(directory, file_name)
-    else:
-        file_path = file_name
-
-    file_exists = os.path.exists(file_path)
 
     with open(file_path, "a", encoding="utf-8") as file:
         if file_exists:
