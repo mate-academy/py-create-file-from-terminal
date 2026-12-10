@@ -39,7 +39,7 @@ def main() -> None:
             dir_parts = args[d_index + 1:]
         directory = os.path.join(*dir_parts)
         if directory:
-            os.makedirs(directory)
+            os.makedirs(directory, exist_ok=True)
 
     if "-f" in args:
         f_index = args.index("-f")
