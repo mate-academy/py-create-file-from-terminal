@@ -1,10 +1,9 @@
 import sys
 import os
 from datetime import datetime
-from typing import Any
 
 
-def get_arguments() -> tuple[list[Any] | str | None]:
+def get_arguments() -> tuple[list[str], str | None]:
     directories = []
     filename = None
 
@@ -46,7 +45,7 @@ def get_content() -> list[str]:
     return lines
 
 
-def create_file(directories: str, filename: str) -> None:
+def create_file(directories: list[str], filename: str | None) -> None:
     if not filename:
         if directories:
             os.makedirs(os.path.join(*directories), exist_ok=True)
@@ -69,11 +68,6 @@ def create_file(directories: str, filename: str) -> None:
 
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-    # with open(file_path, "a", encoding="utf-8") as file:
-    #     file.write(timestamp + "\n")
-    #
-    #     for number, line in enumerate(lines, start=1):
-    #         file.write(f"{number} {line}\n")
 
     with open(file_path, "a", encoding="utf-8") as file:
         if os.path.getsize(file_path) > 0:
