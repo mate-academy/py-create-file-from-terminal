@@ -68,7 +68,6 @@ def create_file(directories: list[str], filename: str | None) -> None:
 
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-
     with open(file_path, "a", encoding="utf-8") as file:
         if os.path.getsize(file_path) > 0:
             file.write("\n")
