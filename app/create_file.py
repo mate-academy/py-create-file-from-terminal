@@ -20,9 +20,6 @@ elif d_index and f_index:
         directories = sys.argv[d_index + 1 :]
         filename = sys.argv[f_index + 1]
 
-print(directories, filename)
-
-
 current_path = os.getcwd()
 
 for directory in directories:
