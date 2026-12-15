@@ -24,6 +24,11 @@ def create_directories(directories: list) -> str:
     return directory_path
 
 
+def create_file(file_path: str) -> None:
+    with open(file_path, "a"):
+        pass
+
+
 def read_content_lines() -> list:
     content_lines = []
 
@@ -60,6 +65,7 @@ def main() -> None:
     if groups["-f"]:
         file_name = groups["-f"][0]
         file_path = os.path.join(directory_path, file_name)
+        create_file(file_path)
         content_lines = read_content_lines()
         entry_text = build_entry_text(content_lines)
         write_entry(file_path, entry_text)
