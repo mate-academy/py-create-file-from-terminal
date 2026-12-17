@@ -29,28 +29,31 @@ def create_file() -> None:
     if filename is None:
         return
 
-    filepath = os.path.join(*directories, filename) if directories else filename
+    if directories:
+        filepath = os.path.join(*directories, filename)
+    else:
+        filepath = filename
 
-    content_lines = []
-
-    while True:
-        line = input("Enter content line: ")
-
-        if line == "stop":
-            break
-
-        content_lines.append(line)
-
-    if not content_lines:
-        return
-
-    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+    file_exists = os.path.exists(filepath)
+    has_content = file_exists and os.path.getsize(filepath) > 0
 
     with open(filepath, "a", encoding="utf-8") as file:
+        if has_content:
+            file.write("\n")
+
+        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         file.write(f"{timestamp}\n")
 
-        for line_number, line in enumerate(content_lines, start=1):
+        line_number = 1
+
+        while True:
+            line = input("Enter content line: ")
+
+            if line == "stop":
+                break
+
             file.write(f"{line_number} {line}\n")
+            line_number += 1
 
 
 if __name__ == "__main__":
