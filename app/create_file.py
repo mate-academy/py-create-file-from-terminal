@@ -5,23 +5,30 @@ from datetime import datetime
 
 def create_file() -> None:
     arguments = sys.argv[1:]
-
     directories = []
     filename = None
 
-    if "-d" in arguments:
-        directory_index = arguments.index("-d")
-        file_index = (
-            arguments.index("-f")
-            if "-f" in arguments
-            else len(arguments)
-        )
-        directories = arguments[directory_index + 1:file_index]
+    index = 0
 
-    if "-f" in arguments:
-        file_index = arguments.index("-f")
-        if file_index + 1 < len(arguments):
-            filename = arguments[file_index + 1]
+    while index < len(arguments):
+        if arguments[index] == "-d":
+            index += 1
+
+            while index < len(arguments):
+                if arguments[index] in ("-d", "-f"):
+                    break
+
+                directories.append(arguments[index])
+                index += 1
+
+        elif arguments[index] == "-f":
+            if index + 1 < len(arguments):
+                filename = arguments[index + 1]
+                index += 2
+            else:
+                index += 1
+        else:
+            index += 1
 
     if directories:
         os.makedirs(os.path.join(*directories), exist_ok=True)
@@ -56,5 +63,5 @@ def create_file() -> None:
             line_number += 1
 
 
-if __name__ == "__main__":
+if __name__ in ("__main__", "<run_path>"):
     create_file()
