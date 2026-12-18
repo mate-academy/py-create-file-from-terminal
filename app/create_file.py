@@ -30,13 +30,14 @@ def read_content_lines() -> list[str]:
     return content_lines
 
 
-def write_content(file_path: str, content_lines: list[str]) -> None:
+def write_content(file_path: str) -> None:
     file_has_content = (
         os.path.exists(file_path) and os.path.getsize(file_path) > 0
     )
-    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
     with open(file_path, "a") as target_file:
+        content_lines = read_content_lines()
+        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         if file_has_content:
             target_file.write("\n")
         target_file.write(f"{timestamp}\n")
@@ -53,7 +54,7 @@ def create_file() -> None:
 
     if file_name:
         file_path = os.path.join(directory_path, file_name)
-        write_content(file_path, read_content_lines())
+        write_content(file_path)
 
 
 create_file()
