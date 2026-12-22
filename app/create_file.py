@@ -13,8 +13,9 @@ def parse_args(args: list[str]) -> tuple[list[str], str | None]:
             current_flag = arg
         elif current_flag == "-d":
             dirs.append(arg)
-        elif current_flag == "-f":
+        elif current_flag == "-f" and file_name is None:
             file_name = arg
+            current_flag = None
 
     return dirs, file_name
 
@@ -40,11 +41,11 @@ def create_file() -> None:
         return
 
     file_path = os.path.join(dir_path, file_name) if dir_path else file_name
-    lines = get_content_lines()
-    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     file_exists = os.path.exists(file_path) and os.path.getsize(file_path) > 0
 
     with open(file_path, "a", encoding="utf-8") as file:
+        lines = get_content_lines()
+        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         if file_exists:
             file.write("\n")
         file.write(f"{timestamp}\n")
@@ -52,5 +53,4 @@ def create_file() -> None:
             file.write(f"{index} {line}\n")
 
 
-if __name__ == "__main__":
-    create_file()
+create_file()
