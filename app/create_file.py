@@ -29,12 +29,9 @@ else:
 if file_name:
     file_path = os.path.join(dir_path, file_name) if dir_path else file_name
 
-if file_name:
-    file_path = os.path.join(dir_path, file_name) if dir_path else file_name
-
     lines = []
     while True:
-        line = input("Enter content line : ")
+        line = input("Enter content line: ")
         if line == "stop":
             break
         lines.append(line)
@@ -44,7 +41,11 @@ if file_name:
         f"{index} {content}" for index, content in enumerate(lines, start=1)
     ]
 
+    file_exists = os.path.exists(file_path)
+
     with open(file_path, "a", encoding="utf-8") as file:
+        if file_exists:
+            file.write("\n")
         file.write(f"{timestamp}\n")
         if numbered_lines:
             file.write("\n".join(numbered_lines) + "\n")
