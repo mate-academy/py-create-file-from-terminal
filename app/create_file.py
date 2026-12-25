@@ -15,11 +15,11 @@ def get_directories() -> list:
     if "-d" not in sys.argv:
         return []
     d_index = sys.argv.index("-d")
-    if "-f" in sys.argv:
-        f_index = sys.argv.index("-f")
-        directories = sys.argv[d_index + 1:f_index]
-    else:
-        directories = sys.argv[d_index + 1:]
+    directories = []
+    for argument in sys.argv[d_index + 1:]:
+        if argument == "-f":
+            break
+        directories.append(argument)
     return directories
 
 
@@ -43,7 +43,7 @@ def get_file_path() -> str | None:
 def get_content() -> list:
     content = []
     while True:
-        line = input("Enter content line:")
+        line = input("Enter content line: ")
         if line == "stop":
             break
         content.append(line)
