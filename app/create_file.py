@@ -64,9 +64,10 @@ def main() -> None:
     file_path = get_file_path()
     if file_path is None:
         return
+    with open(file_path, "a"):
+        pass
     content = get_content()
     create_file(file_path, content)
 
 
-if __name__ == "__main__":
-    main()
+main()
