@@ -21,10 +21,10 @@ def main() -> None:
                 index += 1
         else:
             index += 1
-    if filename is None:
-        return
     directory = os.path.join(*directory_parts) if directory_parts else "."
     os.makedirs(directory, exist_ok=True)
+    if filename is None:
+        return
     lines = []
     while True:
         line = input("Enter content line: ")
@@ -32,12 +32,14 @@ def main() -> None:
             break
         lines.append(line)
     path = os.path.join(directory, filename)
+    needs_blank = os.path.exists(path) and os.path.getsize(path) > 0
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
     with open(path, "a", encoding="utf-8") as file:
+        if needs_blank:
+            file.write("\n")
         file.write(timestamp + "\n")
         for number, line in enumerate(lines, start=1):
             file.write(f"{number} {line}\n")
 
 
-if __name__ == "__main__":
-    main()
+main()
