@@ -1,6 +1,7 @@
 import argparse
 import os
 from datetime import datetime
+from pathlib import Path
 
 
 def read_content() -> list:
@@ -36,7 +37,9 @@ def create_file() -> None:
 
     if args.file:
         file_path = os.path.join(directory_path, args.file)
-        write_content(file_path, read_content())
+        Path(file_path).touch(exist_ok=True)
+        lines = read_content()
+        write_content(file_path, lines)
 
 
 create_file()
