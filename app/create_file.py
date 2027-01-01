@@ -1,4 +1,3 @@
-
 import os
 import sys
 from datetime import datetime
@@ -15,7 +14,10 @@ def get_arguments() -> tuple:
         if arguments[index] == "-d":
             index += 1
 
-            while index < len(arguments) and arguments[index] not in ("-d", "-f"):
+            while (
+                index < len(arguments)
+                and arguments[index] not in ("-d", "-f")
+            ):
                 directories.append(arguments[index])
                 index += 1
 
@@ -57,9 +59,6 @@ def get_content() -> list:
 
 
 def create_file(file_path: str, lines: list) -> None:
-    if not lines:
-        return
-
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
     file_exists = os.path.exists(file_path)
@@ -84,9 +83,14 @@ def main() -> None:
 
     file_path = os.path.join(directory_path, file_name)
 
+    # Create the file before asking for content.
+    with open(file_path, "a", encoding="utf-8"):
+        pass
+
     lines = get_content()
 
     create_file(file_path, lines)
 
 
-main()
+if __name__ == "__main__":
+    main()
