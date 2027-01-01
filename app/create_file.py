@@ -29,11 +29,13 @@ def read_content_lines() -> list[str]:
     return content_lines
 
 
-def write_content(file_path: str, content_lines: list[str]) -> None:
+def write_content(file_path: str) -> None:
     has_content = os.path.exists(file_path) and os.path.getsize(file_path) > 0
-    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
     with open(file_path, "a") as source_file:
+        content_lines = read_content_lines()
+        timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
+
         if has_content:
             source_file.write("\n")
         source_file.write(f"{timestamp}\n")
@@ -48,8 +50,7 @@ def create_file() -> None:
         os.makedirs(os.path.join(*directories), exist_ok=True)
 
     if file_name:
-        file_path = os.path.join(*directories, file_name)
-        write_content(file_path, read_content_lines())
+        write_content(os.path.join(*directories, file_name))
 
 
 # No `__name__` guard: tests execute this script with `runpy.run_path`,
