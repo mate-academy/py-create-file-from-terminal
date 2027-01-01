@@ -5,22 +5,29 @@ from datetime import datetime
 
 
 def get_arguments() -> tuple:
+    arguments = sys.argv[1:]
     directories = []
     file_name = None
 
-    if "-d" in sys.argv:
-        directory_index = sys.argv.index("-d") + 1
+    index = 0
 
-        for argument in sys.argv[directory_index:]:
-            if argument == "-f":
-                break
-            directories.append(argument)
+    while index < len(arguments):
+        if arguments[index] == "-d":
+            index += 1
 
-    if "-f" in sys.argv:
-        file_index = sys.argv.index("-f") + 1
+            while index < len(arguments) and arguments[index] not in ("-d", "-f"):
+                directories.append(arguments[index])
+                index += 1
 
-        if file_index < len(sys.argv):
-            file_name = sys.argv[file_index]
+        elif arguments[index] == "-f":
+            index += 1
+
+            if index < len(arguments):
+                file_name = arguments[index]
+                index += 1
+
+        else:
+            index += 1
 
     return directories, file_name
 
@@ -55,11 +62,16 @@ def create_file(file_path: str, lines: list) -> None:
 
     timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
-    with open(file_path, "a", encoding="utf-8") as output_file:
-        output_file.write(f"{timestamp}\n")
+    file_exists = os.path.exists(file_path)
+
+    with open(file_path, "a", encoding="utf-8") as file:
+        if file_exists and os.path.getsize(file_path) > 0:
+            file.write("\n")
+
+        file.write(f"{timestamp}\n")
 
         for line_number, line in enumerate(lines, start=1):
-            output_file.write(f"{line_number} {line}\n")
+            file.write(f"{line_number} {line}\n")
 
 
 def main() -> None:
@@ -77,5 +89,4 @@ def main() -> None:
     create_file(file_path, lines)
 
 
-if __name__ == "__main__":
-    main()
+main()
